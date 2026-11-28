@@ -1,0 +1,76 @@
+# Dependencies
+node_modules/
+vendor/
+backend/vendor/
+
+# Build output
+dist/
+backend/public/build/
+backend/public/hot
+
+# Environment & Secrets (keep .env.example templates only)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.crt
+auth.json
+*secret*.json
+*credentials*.json
+
+# Databases, Dumps & Backups
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.sql.gz
+*.dump
+*.bak
+
+# Laravel Storage, Uploads, Sessions & Caches
+backend/public/storage
+backend/storage/*.key
+backend/storage/logs/*
+!backend/storage/logs/.gitignore
+backend/storage/framework/sessions/*
+!backend/storage/framework/sessions/.gitignore
+backend/storage/framework/cache/*
+!backend/storage/framework/cache/.gitignore
+backend/storage/framework/views/*
+!backend/storage/framework/views/.gitignore
+backend/storage/framework/testing/*
+!backend/storage/framework/testing/.gitignore
+backend/storage/app/private/*
+!backend/storage/app/private/.gitignore
+backend/storage/app/public/uploads/*
+backend/storage/app/public/banners/*
+backend/storage/app/public/reviews/*
+backend/bootstrap/cache/*.php
+!backend/bootstrap/cache/.gitignore
+
+# Test Reports & Coverage
+coverage/
+playwright-report/
+test-results/
+.phpunit.result.cache
+.phpunit.cache/
+
+# IDE & OS
+.vscode/
+.idea/
+.cursor/
+.codex/
+*.sw?
+.DS_Store
+Thumbs.db
+
+# Logs & Temp
+*.log
+npm-debug.log*
+yarn-debug.log*
+*.tsbuildinfo

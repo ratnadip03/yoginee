@@ -1,0 +1,681 @@
+/**
+ * Mock Seed Data — Yoginee Healthcare
+ * Prioritizes the genuine client product (Yoginee Bhringa Hair Oil, 100 ml).
+ * Additional demo items are explicitly marked [Demo Placeholder].
+ * All prices in paise (integer) and marked temporary pending final client confirmation.
+ */
+
+import type {
+  AdminActivity, AnnouncementBar, Banner, BrandContent, Category,
+  Coupon, Customer, FAQ, HomepageSection, Order, PolicyPage, Product, Review, SiteSettings,
+} from '../../types';
+
+export const seedCategories: Category[] = [
+  {
+    id: 'cat-1',
+    name: 'Hair Care',
+    slug: 'hair-care',
+    description: 'Featuring Yoginee Bhringa Hair Oil (100 ml) by Shri Shailam Ayurvedic Pharmacy.',
+    image: '/assets/products/yoginee-bhringa-hair-oil-botanical.webp',
+    sortOrder: 1,
+    isActive: true,
+    productCount: 2,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'cat-2',
+    name: 'Skin Care',
+    slug: 'skin-care',
+    description: 'Demonstration placeholder category — awaiting client SKU catalog.',
+    image: '/placeholder-category.svg',
+    sortOrder: 2,
+    isActive: true,
+    productCount: 1,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'cat-3',
+    name: 'Ayurvedic Wellness',
+    slug: 'ayurvedic-wellness',
+    description: 'Demonstration placeholder category — awaiting client SKU catalog.',
+    image: '/placeholder-category.svg',
+    sortOrder: 3,
+    isActive: true,
+    productCount: 1,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+];
+
+export const seedProducts: Product[] = [
+  {
+    id: 'prod-1',
+    name: 'Yoginee Bhringa Hair Oil (100 ml)',
+    slug: 'yoginee-bhringa-hair-oil-100ml',
+    sku: 'YH-BHRINGA-100',
+    categoryId: 'cat-1',
+    shortDescription:
+      "Dr. Amol Magadum's Yoginee Bhringa Hair Oil — Ayurvedic Proprietary Medicine (100 ml comb-applicator bottle). Demo pricing awaiting client confirmation.",
+    description:
+      "Original Yoginee Bhringa Hair Oil manufactured by Shri Shailam Ayurvedic Pharmacy (Nippani). Packaged in a 100 ml bottle with a 5-prong scalp applicator cap. Note: MRP, selling price, stock count, and full ingredient copy shown here are temporary demonstration figures to be confirmed by the administrator.",
+    ingredients:
+      'Bhringa (Bhringraj) Ayurvedic oil formulation — exact composition and percentages to be confirmed by Shri Shailam Ayurvedic Pharmacy.',
+    usage:
+      'Take an appropriate quantity (approx. 10 ml as indicated on the promotional material), warm gently if preferred, and massage softly into the scalp using the comb-applicator cap. Leave overnight and rinse with a mild cleanser in the morning.',
+    safetyInfo:
+      'For external use only. Store in a cool, dry place away from direct sunlight. Perform a patch test before first use.',
+    additionalDetails:
+      'Manufactured By: Shri Shailam Ayurvedic Pharmacy, Plot No. 111, The Nippani Co-operative Industrial Estate Ltd., Nippani - 591237. Pack Size: 100 ml.',
+    mrpPaise: 29900,
+    pricePaise: 24900,
+    stock: 100,
+    lowStockThreshold: 10,
+    variants: [
+      {
+        id: 'v-1a',
+        name: '100 ml (Comb Cap Bottle)',
+        sku: 'YH-BHRINGA-100',
+        mrpPaise: 29900,
+        pricePaise: 24900,
+        stock: 100,
+        isDefault: true,
+      },
+    ],
+    images: [
+      '/assets/products/yoginee-bhringa-hair-oil-botanical.webp',
+      '/assets/products/yoginee-bhringa-hair-oil-main.webp',
+      '/assets/products/yoginee-bhringa-hair-oil-pack.webp',
+    ],
+    badge: 'bestseller',
+    isFeatured: true,
+    isBestSeller: true,
+    status: 'published',
+    createdAt: '2026-01-15T10:00:00Z',
+    updatedAt: '2026-01-15T10:00:00Z',
+  },
+  {
+    id: 'prod-2',
+    name: '[Demo Placeholder] Herbal Scalp Cleanser',
+    slug: 'demo-placeholder-herbal-cleanser',
+    sku: 'DEMO-HAIR-002',
+    categoryId: 'cat-1',
+    shortDescription:
+      'Placeholder demonstration SKU only — not genuine Yoginee inventory. Editable or removable from Admin.',
+    description:
+      'This is a placeholder product used solely to demonstrate multi-item carousels, category filtering, and variant switching until the client provides additional SKUs.',
+    ingredients: 'Placeholder demonstration entry — to be configured by administrator.',
+    usage: 'Placeholder demonstration entry — to be configured by administrator.',
+    safetyInfo: 'Placeholder demonstration entry — external cosmetic use example.',
+    mrpPaise: 39900,
+    pricePaise: 32900,
+    stock: 50,
+    lowStockThreshold: 10,
+    variants: [
+      { id: 'v-2a', name: '200 ml (Demo)', sku: 'DEMO-HAIR-002-200', mrpPaise: 39900, pricePaise: 32900, stock: 50, isDefault: true },
+    ],
+    images: [],
+    badge: 'new',
+    isFeatured: true,
+    isBestSeller: true,
+    status: 'published',
+    createdAt: '2026-02-01T10:00:00Z',
+    updatedAt: '2026-02-01T10:00:00Z',
+  },
+  {
+    id: 'prod-3',
+    name: '[Demo Placeholder] Botanical Face Gel',
+    slug: 'demo-placeholder-botanical-gel',
+    sku: 'DEMO-SKIN-001',
+    categoryId: 'cat-2',
+    shortDescription:
+      'Placeholder demonstration SKU only — not genuine Yoginee inventory. Editable or removable from Admin.',
+    description:
+      'This is a placeholder product used solely to demonstrate Skin Care filtering and checkout calculations until actual SKUs are added.',
+    ingredients: 'Placeholder demonstration entry — to be configured by administrator.',
+    usage: 'Placeholder demonstration entry — to be configured by administrator.',
+    safetyInfo: 'Placeholder demonstration entry.',
+    mrpPaise: 34900,
+    pricePaise: 27900,
+    stock: 40,
+    lowStockThreshold: 10,
+    variants: [
+      { id: 'v-3a', name: '100 g (Demo)', sku: 'DEMO-SKIN-001-100', mrpPaise: 34900, pricePaise: 27900, stock: 40, isDefault: true },
+    ],
+    images: [],
+    badge: 'sale',
+    isFeatured: true,
+    isBestSeller: false,
+    status: 'published',
+    createdAt: '2026-02-10T10:00:00Z',
+    updatedAt: '2026-02-10T10:00:00Z',
+  },
+  {
+    id: 'prod-4',
+    name: '[Demo Placeholder] Daily Herbal Infusion',
+    slug: 'demo-placeholder-herbal-infusion',
+    sku: 'DEMO-WELL-001',
+    categoryId: 'cat-3',
+    shortDescription:
+      'Placeholder demonstration SKU only — not genuine Yoginee inventory. Editable or removable from Admin.',
+    description:
+      'This is a placeholder product used solely to demonstrate Ayurvedic Wellness filtering and order tracking until actual SKUs are added.',
+    ingredients: 'Placeholder demonstration entry — to be configured by administrator.',
+    usage: 'Placeholder demonstration entry — to be configured by administrator.',
+    safetyInfo: 'Placeholder demonstration entry.',
+    mrpPaise: 44900,
+    pricePaise: 37900,
+    stock: 60,
+    lowStockThreshold: 10,
+    variants: [
+      { id: 'v-4a', name: '100 g (Demo)', sku: 'DEMO-WELL-001-100', mrpPaise: 44900, pricePaise: 37900, stock: 60, isDefault: true },
+    ],
+    images: [],
+    badge: '',
+    isFeatured: true,
+    isBestSeller: true,
+    status: 'published',
+    createdAt: '2026-03-01T10:00:00Z',
+    updatedAt: '2026-03-01T10:00:00Z',
+  },
+];
+
+export const seedBanners: Banner[] = [
+  {
+    id: 'ban-1',
+    placement: 'banner_1',
+    mediaType: 'image',
+    title: 'Rooted in nature.\nMade for *you.*',
+    subheading: 'THE ART OF EVERYDAY AYURVEDA',
+    subtitle: "Nature's wisdom. Your ritual.",
+    description:
+      'Discover thoughtful Ayurvedic care for your hair,\nyour wellbeing, and the moments in between.',
+    desktopImage: '/assets/banners/campaign-brand-hero-desktop.webp',
+    mobileImage: '/assets/banners/campaign-brand-hero-mobile.webp',
+    focalPoint: 'center center',
+    indexCaption: 'NATURE MEETS NURTURE',
+    buttonText: 'Discover the collection',
+    buttonLink: '/shop',
+    sortOrder: 1,
+    durationSeconds: 7,
+    isActive: true,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'ban-2',
+    placement: 'banner_1',
+    mediaType: 'image',
+    title: 'Yoginee Bhringa\nHair Oil *100 ml.*',
+    subheading: 'PRECISION 5-PRONG COMB APPLICATOR',
+    subtitle: 'Direct-to-scalp botanical care.',
+    description:
+      'Formulated under Dr. Amol Magadum to nourish roots cleanly\nwithout synthetic fragrances or mineral oils.',
+    desktopImage: '/assets/banners/campaign-spotlight-desktop.webp',
+    mobileImage: '/assets/banners/campaign-spotlight-mobile.webp',
+    focalPoint: 'center center',
+    indexCaption: 'PURE PRODUCT SPOTLIGHT',
+    buttonText: 'Shop Bhringa Oil',
+    buttonLink: '/product/yoginee-bhringa-hair-oil-100ml',
+    sortOrder: 2,
+    durationSeconds: 7,
+    isActive: true,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'ban-5',
+    placement: 'banner_1',
+    mediaType: 'image',
+    title: 'A calmer daily\nscalp *ritual.*',
+    subheading: 'CRAFTED IN SMALL BATCHES',
+    subtitle: 'Bhringraj, Til Oil, Amla & Brahmi.',
+    description:
+      'Traditional botanical care prepared carefully at\nShri Shailam Ayurvedic Pharmacy, Nippani.',
+    desktopImage: '/assets/banners/campaign-lifestyle-desktop.webp',
+    mobileImage: '/assets/banners/campaign-lifestyle-mobile.webp',
+    focalPoint: 'center center',
+    indexCaption: 'AYURVEDIC LIFESTYLE',
+    buttonText: 'Explore the collection',
+    buttonLink: '/shop',
+    sortOrder: 3,
+    durationSeconds: 7,
+    isActive: true,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'ban-6',
+    placement: 'banner_1',
+    mediaType: 'image',
+    title: 'Shri Shailam\nAyurvedic *Legacy.*',
+    subheading: 'AUTHENTIC PROPRIETARY MEDICINE',
+    subtitle: 'From our Nippani pharmacy to your home.',
+    description:
+      'Rooted in classical herbal compounding for everyday hair strength\nand healthy natural lustre.',
+    desktopImage: '/assets/banners/campaign-heritage-desktop.webp',
+    mobileImage: '/assets/banners/campaign-heritage-mobile.webp',
+    focalPoint: 'center center',
+    indexCaption: 'BRAND HERITAGE',
+    buttonText: 'Read our story',
+    buttonLink: '/#brand-story',
+    sortOrder: 4,
+    durationSeconds: 7,
+    isActive: true,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'ban-3',
+    placement: 'banner_2',
+    mediaType: 'image',
+    title: 'Pure Botanical Care.\nZero Added Mineral Oils.',
+    subheading: 'AYURVEDIC PROPRIETARY FORMULATION',
+    subtitle: 'Prepared strictly in artisanal small batches',
+    description: 'Cold-pressed Til Oil infused with Bhringraj, Amla, and Brahmi under the guidance of Dr. Amol Magadum.',
+    desktopImage: '/assets/products/yoginee-bhringa-hair-oil-botanical.webp',
+    mobileImage: '/assets/products/yoginee-bhringa-hair-oil-botanical.webp',
+    buttonText: 'Shop 100 ml Bottle',
+    buttonLink: '/products/yoginee-bhringa-hair-oil-100ml',
+    secondaryButtonText: 'View Certifications',
+    secondaryButtonLink: '/info',
+    sortOrder: 1,
+    isActive: true,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'ban-4',
+    placement: 'banner_2',
+    mediaType: 'image',
+    title: 'Special Introductory Pack:\nFree Shipping Above ₹499',
+    subheading: 'DOORSTEP DELIVERY ACROSS INDIA',
+    subtitle: 'Cash on Delivery & Razorpay Secure Checkout',
+    description: 'Experience genuine Ayurvedic hair therapy shipped directly from our pharmacy in Nippani.',
+    desktopImage: '/assets/banners/hero-bhringa-desktop.webp',
+    mobileImage: '/assets/banners/hero-bhringa-mobile.webp',
+    buttonText: 'Explore the Shop',
+    buttonLink: '/shop',
+    sortOrder: 2,
+    isActive: true,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+];
+
+export const seedAnnouncements: AnnouncementBar[] = [
+  {
+    id: 'ann-1',
+    text: 'Rooted in Ayurveda. Crafted for your everyday.',
+    isActive: true,
+    sortOrder: 1,
+  },
+  {
+    id: 'ann-2',
+    text: 'Authentic Yoginee Bhringa Hair Oil (100 ml) | Free Shipping above ₹499',
+    isActive: true,
+    sortOrder: 2,
+  },
+];
+
+export const seedHomepageSections: HomepageSection[] = [
+  { id: 'sec-1', type: 'categories', title: 'Shop by Category', subtitle: 'Explore Yoginee Ayurvedic care ranges', isVisible: true, sortOrder: 1 },
+  { id: 'sec-2', type: 'bestSellers', title: 'Best Sellers', subtitle: 'Signature formulations & featured selections', isVisible: true, sortOrder: 2 },
+  { id: 'sec-3', type: 'promotional', title: 'Yoginee Hair Care Showcase', subtitle: 'Original campaign visuals & daily ritual highlights', isVisible: true, sortOrder: 3 },
+  { id: 'sec-4', type: 'featured', title: 'Featured Formulations', subtitle: 'Genuine packaging paired with demonstration placeholders', isVisible: true, sortOrder: 4 },
+  { id: 'sec-5', type: 'newArrivals', title: 'New & Spotlight', subtitle: 'Latest storefront additions', isVisible: true, sortOrder: 5 },
+  { id: 'sec-6', type: 'brandIntro', title: 'About Yoginee Healthcare', subtitle: 'Crafted in partnership with Shri Shailam Ayurvedic Pharmacy', isVisible: true, sortOrder: 6 },
+  { id: 'sec-7', type: 'faq', title: 'Frequently Asked Questions', subtitle: 'Ordering, usage, shipping & manual tracking details', isVisible: true, sortOrder: 7 },
+];
+
+export const seedBrandContent: BrandContent = {
+  aboutTitle: 'The Art of Everyday Ayurveda',
+  aboutSubtitle: 'Manufactured with purity by Shri Shailam Ayurvedic Pharmacy, Nippani',
+  aboutBody:
+    'Rooted in classical Ayurvedic principles and formulated under the guidance of Dr. Amol Magadum, Yoginee Healthcare bridges timeless botanical wisdom with modern daily rituals. Our signature Yoginee Bhringa Hair Oil (100 ml) features an innovative 5-prong comb applicator cap designed to deliver nourishing herbal extracts directly to hair follicles without grease or fuss.',
+  pharmacyInfo: {
+    name: 'Shri Shailam Ayurvedic Pharmacy',
+    location: 'Plot No. 111, The Nippani Co-operative Industrial Estate Ltd., Nippani - 591237',
+    formulation: 'Ayurvedic Proprietary Medicine developed by Dr. Amol Magadum',
+  },
+  ingredients: [
+    {
+      name: 'Bhringraj',
+      botanical: 'Eclipta Alba',
+      role: 'King of Hair (Keshraj)',
+      description:
+        'Celebrated in classical Ayurveda for revitalizing hair roots, encouraging steady follicle micro-circulation, and maintaining deep natural pigment.',
+    },
+    {
+      name: 'Til Oil',
+      botanical: 'Sesamum Indicum',
+      role: 'Deep-Penetrating Base',
+      description:
+        'Cold-pressed sesame oil serves as the classical carrier, penetrating deeply into scalp lipid layers to supply concentrated omega fatty acids.',
+    },
+    {
+      name: 'Amla',
+      botanical: 'Phyllanthus Emblica',
+      role: 'Vitamin C & Tannin Rich',
+      description:
+        'Strengthens fragile shafts against daily environmental stress, shielding strands from breakage while locking in silky natural shine.',
+    },
+    {
+      name: 'Brahmi',
+      botanical: 'Bacopa Monnieri',
+      role: 'Cooling & Calming Extract',
+      description:
+        'Provides a soothing cooling sensation across the crown, alleviating scalp heat and setting the foundation for restorative nighttime rituals.',
+    },
+  ],
+  applicatorHighlights: [
+    '5-Prong Comb Applicator Cap for direct scalp root delivery',
+    'Lightweight non-sticky daily ritual formulation',
+    'Artisanal small-batch compounding in Nippani',
+  ],
+  aboutHighlights: [
+    {
+      title: 'Original Packaging & Applicator',
+      description: '100 ml bottle equipped with a 5-prong comb cap for direct scalp application.',
+    },
+    {
+      title: 'Shri Shailam Ayurvedic Pharmacy',
+      description: 'Manufactured at Nippani Co-operative Industrial Estate with traditional care.',
+    },
+    {
+      title: 'Transparent Ordering & Tracking',
+      description: 'Cash on Delivery support and manual dispatch status updates in your account.',
+    },
+  ],
+  promoCards: [
+    {
+      id: 'promo-1',
+      title: 'Daily Scalp & Hair Ritual',
+      subtitle: 'Warm gently, apply directly with the 5-prong applicator, and massage softly.',
+      image: '/assets/promotions/yoginee-lifestyle-haircare.webp',
+      buttonText: 'View Bhringa Oil',
+      buttonLink: '/products/yoginee-bhringa-hair-oil-100ml',
+      isActive: true,
+    },
+    {
+      id: 'promo-2',
+      title: 'Yoginee Bhringa Hair Oil — 100 ml',
+      subtitle: 'Original Ayurvedic proprietary formulation for nourishing hair care.',
+      image: '/assets/promotions/yoginee-ritual-showcase.webp',
+      buttonText: 'Shop Now',
+      buttonLink: '/products/yoginee-bhringa-hair-oil-100ml',
+      isActive: true,
+    },
+  ],
+};
+
+export const seedReviews: Review[] = [
+  {
+    id: 'rev-1',
+    productId: 'prod-1',
+    displayName: 'Priya Patil',
+    rating: 5,
+    title: 'The comb cap makes scalp application so easy',
+    body: 'I love the 5-prong applicator. It dispenses just the right amount of oil directly onto the scalp roots without getting my hands oily. The herbal fragrance is subtle and natural, definitely not synthetic.',
+    status: 'approved',
+    isFeatured: true,
+    isPinned: true,
+    isVerifiedBuyer: true,
+    sortOrder: 1,
+    media: [
+      {
+        id: 'rm-1',
+        reviewId: 'rev-1',
+        mediaType: 'image',
+        filePath: '/assets/products/yoginee-bhringa-hair-oil-main.webp',
+        thumbnailPath: '/assets/products/yoginee-bhringa-hair-oil-main.webp',
+        caption: '100 ml bottle with comb cap',
+      },
+    ],
+    moderatedAt: '2026-02-20T10:00:00Z',
+    createdAt: '2026-02-18T14:30:00Z',
+    updatedAt: '2026-02-20T10:00:00Z',
+  },
+  {
+    id: 'rev-2',
+    productId: 'prod-1',
+    displayName: 'Rajesh Kulkarni',
+    rating: 5,
+    title: 'Noticeably reduced shedding within 3 weeks',
+    body: 'I have been using it twice weekly as an overnight treatment. The oil is light enough to wash off cleanly with a mild cleanser in the morning. Great formulation from Shri Shailam Pharmacy.',
+    status: 'approved',
+    isFeatured: true,
+    isPinned: false,
+    isVerifiedBuyer: true,
+    sortOrder: 2,
+    media: [
+      {
+        id: 'rm-2',
+        reviewId: 'rev-2',
+        mediaType: 'image',
+        filePath: '/assets/products/yoginee-bhringa-hair-oil-pack.webp',
+        thumbnailPath: '/assets/products/yoginee-bhringa-hair-oil-pack.webp',
+        caption: 'Package arrival',
+      },
+    ],
+    moderatedAt: '2026-02-22T11:00:00Z',
+    createdAt: '2026-02-21T09:15:00Z',
+    updatedAt: '2026-02-22T11:00:00Z',
+  },
+  {
+    id: 'rev-3',
+    productId: 'prod-1',
+    displayName: 'Sunita Deshmukh',
+    rating: 5,
+    title: 'Authentic Ayurvedic hair oil, very pleased',
+    body: 'High quality Ayurvedic oil that genuinely cools the scalp. My hair feels much softer and has a healthy natural shine. Very happy to support authentic local Ayurvedic medicine from Nippani.',
+    status: 'approved',
+    isFeatured: true,
+    isPinned: false,
+    isVerifiedBuyer: true,
+    sortOrder: 3,
+    media: [],
+    moderatedAt: '2026-02-25T15:00:00Z',
+    createdAt: '2026-02-24T18:20:00Z',
+    updatedAt: '2026-02-25T15:00:00Z',
+  },
+];
+
+export const seedFAQs: FAQ[] = [
+  {
+    id: 'faq-1',
+    question: 'How do I apply Yoginee Bhringa Hair Oil?',
+    answer:
+      'Use the built-in 5-prong comb applicator cap to apply oil evenly along the scalp. Massage gently with fingertips and leave overnight before washing with a mild cleanser.',
+    sortOrder: 1,
+    isActive: true,
+  },
+  {
+    id: 'faq-2',
+    question: 'What are the shipping charges and delivery timelines?',
+    answer:
+      'Orders above ₹499 qualify for free standard shipping. Standard delivery typically takes 5–7 business days depending on your PIN code.',
+    sortOrder: 2,
+    isActive: true,
+  },
+  {
+    id: 'faq-3',
+    question: 'Do you support Cash on Delivery (COD)?',
+    answer:
+      'Yes, Cash on Delivery is available across serviceable Indian PIN codes. Online checkout via Razorpay will also be connected in production.',
+    sortOrder: 3,
+    isActive: true,
+  },
+  {
+    id: 'faq-4',
+    question: 'How can I track my order progress?',
+    answer:
+      'Log in to your customer account and open My Orders to see manual status updates recorded by Yoginee Healthcare (Placed, Confirmed, Packed, Shipped, Out for Delivery, Delivered).',
+    sortOrder: 4,
+    isActive: true,
+  },
+];
+
+export const seedCoupons: Coupon[] = [
+  {
+    id: 'coup-1',
+    code: 'WELCOME10',
+    discountType: 'percentage',
+    discountValue: 10,
+    minOrderPaise: 19900,
+    maxDiscountPaise: 20000,
+    startDate: '2026-01-01T00:00:00Z',
+    expiryDate: '2027-12-31T23:59:59Z',
+    usageLimit: 1000,
+    usedCount: 1,
+    isActive: true,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'coup-2',
+    code: 'AYURVEDA50',
+    discountType: 'fixed',
+    discountValue: 5000,
+    minOrderPaise: 49900,
+    startDate: '2026-01-01T00:00:00Z',
+    expiryDate: '2027-06-30T23:59:59Z',
+    usageLimit: 500,
+    usedCount: 0,
+    isActive: true,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+];
+
+export const seedSettings: SiteSettings = {
+  businessName: 'Yoginee Healthcare',
+  businessEmail: 'yogineehealthcare@gmail.com',
+  businessPhone: '+91 92701 45446',
+  businessAddress: 'Shri Shailam Ayurvedic Pharmacy, Plot No. 111, Nippani - 591237',
+  logoUrl: '',
+  shippingChargePaise: 4900,
+  freeShippingThresholdPaise: 49900,
+  codAvailable: true,
+  codChargePaise: 2900,
+  promoText: 'Free Shipping on orders above ₹499',
+  announcementEnabled: true,
+};
+
+export const seedPolicies: PolicyPage[] = [
+  {
+    id: 'pol-1',
+    slug: 'privacy-policy',
+    title: 'Privacy Policy',
+    content: 'Placeholder Privacy Policy for Yoginee Healthcare. Final legal text will be updated by the business owner before production launch.',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'pol-2',
+    slug: 'terms-and-conditions',
+    title: 'Terms and Conditions',
+    content: 'Placeholder Terms and Conditions for Yoginee Healthcare. Final terms governing orders, pricing, and website use will be provided by the business owner.',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'pol-3',
+    slug: 'shipping-policy',
+    title: 'Shipping and Delivery Policy',
+    content: 'Placeholder Shipping and Delivery Policy for Yoginee Healthcare. Standard dispatch takes 1–2 business days and delivery takes 5–7 business days across India.',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'pol-4',
+    slug: 'cancellation-policy',
+    title: 'Cancellation Policy',
+    content: 'Placeholder Cancellation Policy for Yoginee Healthcare. Orders can be cancelled prior to shipment from the customer Order Details page.',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'pol-5',
+    slug: 'return-refund-policy',
+    title: 'Return and Refund Policy',
+    content: 'Placeholder Return and Refund Policy for Yoginee Healthcare. Return requests may be raised within 7 days of delivery for unopened, unused items.',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+];
+
+export const seedCustomers: Customer[] = [
+  {
+    id: 'cust-demo-1',
+    name: 'Demo Customer',
+    email: 'demo@yogineehealthcare.com',
+    phone: '9876543210',
+    addresses: [
+      {
+        id: 'addr-1',
+        name: 'Demo Customer',
+        phone: '9876543210',
+        email: 'demo@yogineehealthcare.com',
+        houseNumber: '42',
+        street: 'MG Road',
+        area: 'Koramangala',
+        city: 'Bengaluru',
+        state: 'Karnataka',
+        pinCode: '560034',
+        isDefault: true,
+      },
+    ],
+    createdAt: '2026-10-10T09:00:00Z',
+    updatedAt: '2026-10-10T09:00:00Z',
+  },
+];
+
+export const seedOrders: Order[] = [
+  {
+    id: 'ord-demo-1',
+    orderNumber: 'YH20261120001',
+    customerId: 'cust-demo-1',
+    items: [
+      {
+        productId: 'prod-1',
+        variantId: 'v-1a',
+        productName: 'Yoginee Bhringa Hair Oil (100 ml)',
+        variantName: '100 ml (Comb Cap Bottle)',
+        quantity: 2,
+        pricePaise: 24900,
+        mrpPaise: 29900,
+        image: '/assets/products/yoginee-bhringa-hair-oil-botanical.webp',
+      },
+    ],
+    subtotalPaise: 49800,
+    shippingPaise: 4900,
+    codChargePaise: 0,
+    couponCode: 'WELCOME10',
+    couponDiscountPaise: 4980,
+    totalPaise: 49720,
+    paymentMethod: 'cod',
+    paymentStatus: 'paid',
+    refundStatus: 'none',
+    fulfillmentStatus: 'delivered',
+    statusHistory: [
+      { fromStatus: '', toStatus: 'placed', timestamp: '2026-11-20T09:15:00Z', note: 'Demo order placed via Cash on Delivery.' },
+      { fromStatus: 'placed', toStatus: 'confirmed', timestamp: '2026-11-20T12:00:00Z', note: 'Confirmed by Yoginee Healthcare.', adminId: 'admin-1' },
+      { fromStatus: 'confirmed', toStatus: 'packed', timestamp: '2026-11-21T10:30:00Z', note: 'Packed securely.', adminId: 'admin-1' },
+      { fromStatus: 'packed', toStatus: 'shipped', timestamp: '2026-11-21T16:45:00Z', note: 'Dispatched.', adminId: 'admin-1' },
+      { fromStatus: 'shipped', toStatus: 'out_for_delivery', timestamp: '2026-11-23T09:00:00Z', note: 'Out for local delivery.', adminId: 'admin-1' },
+      { fromStatus: 'out_for_delivery', toStatus: 'delivered', timestamp: '2026-11-23T15:20:00Z', note: 'Delivered and COD collected.', adminId: 'admin-1' },
+    ],
+    shippingAddress: seedCustomers[0].addresses[0],
+    isDemoOrder: true,
+    createdAt: '2026-11-20T09:15:00Z',
+    updatedAt: '2026-11-23T15:20:00Z',
+  },
+];
+
+export const seedAdminActivities: AdminActivity[] = [
+  {
+    id: 'act-1',
+    action: 'Order Delivered',
+    details: 'Order YH20261120001 marked Delivered and COD Paid',
+    adminId: 'admin-1',
+    adminName: 'Store Administrator',
+    timestamp: '2026-11-23T15:20:00Z',
+  },
+];

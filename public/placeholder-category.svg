@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" rx="12" fill="#F8F5EC"/>
+  <circle cx="200" cy="120" r="60" fill="#739072" opacity="0.3"/>
+  <path d="M200 80c-5 0-10 2-14 6l-6 6c-4 4-6 9-6 14s2 10 6 14l20 20 20-20c4-4 6-9 6-14s-2-10-6-14l-6-6c-4-4-9-6-14-6z" fill="#234D36"/>
+  <text x="200" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#234D36">Category</text>
+  <text x="200" y="245" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#6B7280">Placeholder Image</text>
+</svg>
